@@ -1,0 +1,7 @@
+﻿case_id,action,clearance_cm,disposition_reason,first_trip_abort_risk,planned_crew_minutes,predicted_crew_minutes,priority,risk_line_reached,risk_reasons,risk_status,risk_threshold,survey_basis,van_slot,volume_m3
+YM-01,dispatch_van,25,risk_below_line_proceed_to_crew_estimate,0.0443,82,77.61,1,False,[],estimated,0.5,,榆搬厢车-06,1.5
+YM-02,survey_staircase,23,first_trip_abort_risk_line_reached,0.9817,,,2,True,[],estimated,0.5,first_trip_abort_risk,,1.4
+YM-03,survey_staircase,0,turn_clearance_below_6cm,0.6551,,,1,True,[],estimated,0.5,,,1.1
+YM-04,manual_unseen_combination,18,furniture_or_stair_unseen_in_training,,,,1,,"[""派车前条件 furniture=piano 在首趟回执历史中未出现"",""家具×楼梯组合 piano×dogleg 无首趟回执样本"",""家具×可拆状态组合 piano×no 无首趟回执样本""]",insufficient_samples,0.5,,,1.5
+YM-05,dispatch_van,36,risk_below_line_proceed_to_crew_estimate,0.0008,36,31.74,3,False,[],estimated,0.5,,榆搬厢车-06,0.6
+YM-06,manual_outside_history,24,numeric_value_outside_history_range,,,,2,,"[""volume_m3=3.3 超出历史范围 [0.493, 2.48]""]",insufficient_samples,0.5,,,3.3

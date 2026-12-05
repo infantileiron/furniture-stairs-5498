@@ -1,0 +1,217 @@
+{
+  "metrics": {
+    "risk": {
+      "status": "estimated",
+      "threshold": 0.5,
+      "model": "FeatureHasher(128) + LogisticRegression；特征仅限派车前已知条件",
+      "labeled_first_trips": 168,
+      "aborted_first_trips": 30,
+      "buildings": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08"
+      ],
+      "insufficient_reasons": [],
+      "validation": {
+        "method": "GroupShuffleSplit by building (whole buildings held out)",
+        "held_out_first_trips": 42,
+        "held_out_buildings": [
+          "B02",
+          "B07"
+        ],
+        "training_buildings": [
+          "B01",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B08"
+        ],
+        "roc_auc": 0.9883,
+        "brier_score": 0.0484,
+        "accuracy_at_0_5": 0.9048,
+        "leave_one_building_out": {
+          "method": "LeaveOneBuildingOut",
+          "evaluated_first_trips": 168,
+          "buildings_held_out": [
+            "B01",
+            "B02",
+            "B03",
+            "B04",
+            "B05",
+            "B06",
+            "B07",
+            "B08"
+          ],
+          "roc_auc": 0.9384,
+          "brier_score": 0.0742,
+          "accuracy_at_0_5": 0.875
+        }
+      },
+      "reconciliation": {
+        "history_records": 198,
+        "furniture_count": 168,
+        "trip_key_count": 198,
+        "matched_trip_keys": 198,
+        "multi_record_trip_keys": 0,
+        "receipt_records": 168,
+        "abort_records": 30,
+        "first_trip_labels": 168,
+        "labeled_first_trips": 168,
+        "aborted_first_trips": 30,
+        "completed_first_trips": 138,
+        "unlabeled_first_trips": 0,
+        "later_trip_records": 30,
+        "later_receipted_completions": 30,
+        "overwrite_guard_events": 30,
+        "receiptless_claim_completed": 0,
+        "match_rule": "furniture_id + trip_no",
+        "no_receipt_means_not_moved": true,
+        "later_completion_does_not_overwrite_first_abort": true
+      },
+      "receipt_batch": {
+        "dataset_checksum": null,
+        "batch_digest": "77df56e05880cf453a69b335d1384996ef64548152960e992052667e3bddbf33",
+        "snapshot_rule": "run 固定引用入队时的数据集版本；重试只重读同一不可变批次，补到的回执需导入新版本并提交新 run"
+      },
+      "policy": {
+        "line_action": "survey_staircase",
+        "line_action_occupies_vehicle_slot": false,
+        "insufficient_action": "manual_risk_samples"
+      }
+    },
+    "held_out_jobs": 48,
+    "held_out_days": [
+      "day-00",
+      "day-01",
+      "day-06",
+      "day-11"
+    ],
+    "calibration_days": [
+      "day-08",
+      "day-09",
+      "day-12"
+    ],
+    "training_days": [
+      "day-02",
+      "day-03",
+      "day-04",
+      "day-05",
+      "day-07",
+      "day-10",
+      "day-13"
+    ],
+    "test_mae_crew_minutes": 2.2799,
+    "baseline_mae_crew_minutes": 12.4674,
+    "calibration_reserve_crew_minutes": 3.6885,
+    "reserved_test_coverage": 0.8958,
+    "minute_model_status": "estimated",
+    "available_crew_minutes": 210,
+    "unallocated_crew_minutes": 92,
+    "unallocated_vehicle_m3": 1.3,
+    "disposition_counts": {
+      "dispatch_van": 2,
+      "survey_staircase": 2,
+      "manual_unseen_combination": 1,
+      "manual_outside_history": 1
+    }
+  },
+  "items": [
+    {
+      "case_id": "YM-01",
+      "priority": 1,
+      "clearance_cm": 25,
+      "volume_m3": 1.5,
+      "first_trip_abort_risk": 0.0443,
+      "risk_status": "estimated",
+      "risk_reasons": [],
+      "risk_threshold": 0.5,
+      "risk_line_reached": false,
+      "predicted_crew_minutes": 77.61,
+      "planned_crew_minutes": 82,
+      "disposition_reason": "risk_below_line_proceed_to_crew_estimate",
+      "action": "dispatch_van",
+      "van_slot": "榆搬厢车-06"
+    },
+    {
+      "case_id": "YM-02",
+      "priority": 2,
+      "clearance_cm": 23,
+      "volume_m3": 1.4,
+      "first_trip_abort_risk": 0.9817,
+      "risk_status": "estimated",
+      "risk_reasons": [],
+      "risk_threshold": 0.5,
+      "risk_line_reached": true,
+      "action": "survey_staircase",
+      "survey_basis": "first_trip_abort_risk",
+      "disposition_reason": "first_trip_abort_risk_line_reached"
+    },
+    {
+      "case_id": "YM-03",
+      "priority": 1,
+      "clearance_cm": 0,
+      "volume_m3": 1.1,
+      "first_trip_abort_risk": 0.6551,
+      "risk_status": "estimated",
+      "risk_reasons": [],
+      "risk_threshold": 0.5,
+      "risk_line_reached": true,
+      "action": "survey_staircase",
+      "disposition_reason": "turn_clearance_below_6cm"
+    },
+    {
+      "case_id": "YM-04",
+      "priority": 1,
+      "clearance_cm": 18,
+      "volume_m3": 1.5,
+      "first_trip_abort_risk": null,
+      "risk_status": "insufficient_samples",
+      "risk_reasons": [
+        "派车前条件 furniture=piano 在首趟回执历史中未出现",
+        "家具×楼梯组合 piano×dogleg 无首趟回执样本",
+        "家具×可拆状态组合 piano×no 无首趟回执样本"
+      ],
+      "risk_threshold": 0.5,
+      "risk_line_reached": null,
+      "action": "manual_unseen_combination",
+      "disposition_reason": "furniture_or_stair_unseen_in_training"
+    },
+    {
+      "case_id": "YM-05",
+      "priority": 3,
+      "clearance_cm": 36,
+      "volume_m3": 0.6,
+      "first_trip_abort_risk": 0.0008,
+      "risk_status": "estimated",
+      "risk_reasons": [],
+      "risk_threshold": 0.5,
+      "risk_line_reached": false,
+      "predicted_crew_minutes": 31.74,
+      "planned_crew_minutes": 36,
+      "disposition_reason": "risk_below_line_proceed_to_crew_estimate",
+      "action": "dispatch_van",
+      "van_slot": "榆搬厢车-06"
+    },
+    {
+      "case_id": "YM-06",
+      "priority": 2,
+      "clearance_cm": 24,
+      "volume_m3": 3.3,
+      "first_trip_abort_risk": null,
+      "risk_status": "insufficient_samples",
+      "risk_reasons": [
+        "volume_m3=3.3 超出历史范围 [0.493, 2.48]"
+      ],
+      "risk_threshold": 0.5,
+      "risk_line_reached": null,
+      "action": "manual_outside_history",
+      "disposition_reason": "numeric_value_outside_history_range"
+    }
+  ]
+}

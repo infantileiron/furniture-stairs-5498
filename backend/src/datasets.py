@@ -46,3 +46,11 @@ def read_dataset(conn, dataset_id):
     if row is None:
         return None
     return [*json.loads(row["payload"])]
+
+
+def read_dataset_bundle(conn, dataset_id):
+    """返回 (checksum, rows)。数据集按内容哈希不可变，run 固定引用的就是入队批次。"""
+    row = conn.execute(select(datasets).where(datasets.c.id == dataset_id)).mappings().one_or_none()
+    if row is None:
+        return None
+    return row["checksum"], [*json.loads(row["payload"])]

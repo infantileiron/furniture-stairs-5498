@@ -1,8 +1,11 @@
 from math import ceil, isfinite
 
+from .abort_risk import RISK_OPTION_KEYS
+
 
 def settings(options):
-    unknown = set(options) - {"crew_budget_minutes", "van_capacity_m3"}
+    allowed = {"crew_budget_minutes", "van_capacity_m3", *RISK_OPTION_KEYS}
+    unknown = set(options) - allowed
     if unknown:
         raise ValueError(f"未知排班参数 {', '.join(sorted(unknown))}")
     crew_budget = options.get("crew_budget_minutes", 210)

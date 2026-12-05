@@ -6,7 +6,7 @@ from redis.exceptions import RedisError
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.business.model import calculate
-from src.datasets import read_dataset
+from src.datasets import read_dataset_bundle
 from src.queue import wait_for_work
 from src.runs import claim_run, finish_run
 from src.settings import HEARTBEAT
@@ -15,8 +15,8 @@ from src.storage import engine
 LOG = logging.getLogger(__name__)
 
 
-def evaluate(rows, options):
-    result = calculate(rows, options)
+def evaluate(rows, options, dataset_checksum=None):
+    result = calculate(rows, options, dataset_checksum=dataset_checksum)
     items = result["items"]
     case_ids = {row["case_id"] for row in rows}
     item_ids = {item["case_id"] for item in items}
@@ -33,13 +33,14 @@ def evaluate(rows, options):
 def process_once():
     with engine.begin() as conn:
         job = claim_run(conn)
-        rows = read_dataset(conn, job["dataset_id"]) if job else None
+        bundle = read_dataset_bundle(conn, job["dataset_id"]) if job else None
     if job is None:
         return False
+    dataset_checksum, rows = bundle if bundle is not None else (None, [])
     result = None
     error_message = None
     try:
-        result = evaluate(rows, job["options"])
+        result = evaluate(rows, job["options"], dataset_checksum=dataset_checksum)
     except ValueError as error:
         error_message = str(error)[:1000]
     except Exception:
